@@ -568,6 +568,18 @@ body.modal-open {
     transition: border-color .2s, box-shadow .2s;
 }
 
+.cart-select {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.cart-item .cart-product {
+    flex: 1;
+}
+
 .cart-item:hover {
     border-color: #d7e0ff;
     box-shadow: 0 6px 18px #18233b08;

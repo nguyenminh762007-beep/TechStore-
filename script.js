@@ -5,7 +5,7 @@ const products = [
         name: "Laptop văn phòng",
         category: "Laptop",
         price: 12500000,
-        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/3747070/pexels-photo-3747070.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Hiệu năng ổn định cho học tập."
     },
     {
@@ -13,7 +13,7 @@ const products = [
         name: "Laptop gaming",
         category: "Laptop",
         price: 22500000,
-        image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/15393003/pexels-photo-15393003.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Phù hợp chơi game và đồ họa."
     },
     {
@@ -54,7 +54,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Tai nghe",
         price: 650000,
-        image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/7772548/pexels-photo-7772548.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Âm thanh rõ, kết nối không dây."
     },
     {
@@ -63,7 +63,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Chuột bàn phím",
         price: 890000,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/9020272/pexels-photo-9020272.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Gõ phím thoải mái, bền bỉ."
     },
     {
@@ -72,7 +72,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Chuột bàn phím",
         price: 350000,
-        image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/7172697/pexels-photo-7172697.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Nhỏ gọn, tiện lợi khi di chuyển."
     },
     {
@@ -80,7 +80,7 @@ const products = [
         name: "iPhone 14",
         category: "iPhone",
         price: 18990000,
-        image: "https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_17e__fes2iqci8aaa_large.jpg",
+        image: "https://images.pexels.com/photos/21299877/pexels-photo-21299877.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Màn hình đẹp, hiệu năng mạnh."
     },
     {
@@ -88,7 +88,7 @@ const products = [
         name: "iPhone 15",
         category: "iPhone",
         price: 21990000,
-        image: "https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_air__behibcx1cfde_large.jpg",
+        image: "https://images.pexels.com/photos/29020349/pexels-photo-29020349.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Màn hình đẹp, hiệu năng mạnh."
     },
     {
@@ -121,7 +121,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Laptop",
         price: 3290000,
-        image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/326512/pexels-photo-326512.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Màn hình rộng cho góc làm việc."
     },
     {
@@ -130,7 +130,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Cáp sạc",
         price: 180000,
-        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/3921711/pexels-photo-3921711.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Cáp sạc nhanh, truyền dữ liệu ổn định."
     },
     {
@@ -139,7 +139,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Cáp sạc",
         price: 390000,
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/36012993/pexels-photo-36012993.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Sạc an toàn cho điện thoại và thiết bị di động."
     },
     {
@@ -148,7 +148,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Pin sạc",
         price: 590000,
-        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/14706040/pexels-photo-14706040.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Dung lượng lớn, dễ mang theo."
     },
     {
@@ -157,7 +157,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Ốp lưng",
         price: 220000,
-        image: "https://images.unsplash.com/photo-1603313011101-574fd5e3c8da?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/18403793/pexels-photo-18403793.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Chống trơn trượt, bảo vệ máy."
     },
     {
@@ -166,7 +166,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Dán màn hình",
         price: 150000,
-        image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/7742506/pexels-photo-7742506.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Chống trầy xước và vân tay."
     },
     {
@@ -175,7 +175,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Máy ảnh",
         price: 18990000,
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/19969445/pexels-photo-19969445.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Ảnh sắc nét, phù hợp quay vlog."
     },
     {
@@ -184,7 +184,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Tai nghe",
         price: 790000,
-        image: "https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/13387311/pexels-photo-13387311.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Phụ kiện tiện ích cho hệ sinh thái Apple."
     },
     {
@@ -193,7 +193,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Phụ kiện điện thoại",
         price: 260000,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/10104605/pexels-photo-10104605.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Ngăn nắp, bảo quản cáp và phụ kiện."
     },
     {
@@ -202,7 +202,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Laptop",
         price: 450000,
-        image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/4792712/pexels-photo-4792712.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Giảm nhiệt, hỗ trợ góc đặt thoải mái."
     },
     {
@@ -211,7 +211,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Tai nghe",
         price: 1290000,
-        image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/8858287/pexels-photo-8858287.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Kết nối nhanh, âm bass mạnh và chống ồn."
     },
     {
@@ -220,7 +220,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Cáp sạc",
         price: 160000,
-        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/12671356/pexels-photo-12671356.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Cáp truyền dữ liệu và sạc cho thiết bị Apple."
     },
     {
@@ -238,7 +238,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Pin sạc",
         price: 790000,
-        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/6296911/pexels-photo-6296911.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Dung lượng lớn, sạc được nhiều lần cho điện thoại."
     },
     {
@@ -247,7 +247,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Pin sạc",
         price: 390000,
-        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/38354901/pexels-photo-38354901.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Nhỏ gọn, dễ mang theo khi ra ngoài."
     },
     {
@@ -256,7 +256,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Ốp lưng",
         price: 190000,
-        image: "https://images.unsplash.com/photo-1603313011101-574fd5e3c8da?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/12359130/pexels-photo-12359130.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Giữ nguyên vẻ đẹp của máy, chống ố vàng."
     },
     {
@@ -265,7 +265,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Ốp lưng",
         price: 280000,
-        image: "https://images.unsplash.com/photo-1603313011101-574fd5e3c8da?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/19784109/pexels-photo-19784109.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Viền bọc chắc chắn, bảo vệ máy khỏi va đập."
     },
     {
@@ -274,7 +274,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Dán màn hình",
         price: 220000,
-        image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/7742507/pexels-photo-7742507.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Bảo vệ màn hình và giữ riêng tư khi sử dụng."
     },
     {
@@ -283,7 +283,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Dán màn hình",
         price: 180000,
-        image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/7742506/pexels-photo-7742506.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Bề mặt mượt, độ trong cao và chống trầy tốt."
     },
     {
@@ -292,7 +292,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Máy ảnh",
         price: 690000,
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/15062358/pexels-photo-15062358.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Chân máy kèm remote tiện dụng để quay vlog."
     },
     {
@@ -301,7 +301,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Máy ảnh",
         price: 480000,
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/13071302/pexels-photo-13071302.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Túi đệm mềm, bảo vệ máy ảnh và lens."
     },
     {
@@ -310,7 +310,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Chuột bàn phím",
         price: 190000,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/27559487/pexels-photo-27559487.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Bề mặt di chuột mượt, nền chống trượt."
     },
     {
@@ -319,7 +319,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Chuột bàn phím",
         price: 490000,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/17198943/pexels-photo-17198943.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Thiết kế gọn nhẹ, kết nối không dây ổn định."
     },
     {
@@ -328,7 +328,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Phụ kiện điện thoại",
         price: 170000,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/4065883/pexels-photo-4065883.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Dùng trên bàn làm việc để xem video và họp."
     },
     {
@@ -337,7 +337,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Phụ kiện điện thoại",
         price: 120000,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/5719971/pexels-photo-5719971.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Giúp cầm máy chắc tay và làm giá đỡ."
     },
     {
@@ -346,7 +346,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Laptop",
         price: 590000,
-        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/28028270/pexels-photo-28028270.jpeg?auto=compress&cs=tinysrgb&w=700",
         description: "Lớp đệm dày, bảo vệ laptop khi di chuyển."
     },
     {
@@ -355,7 +355,7 @@ const products = [
         category: "Phụ kiện",
         subcategory: "Laptop",
         price: 790000,
-        image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80",
+        image: "https://images.pexels.com/photos/4195408/pexels-photo-4195408.jpeg?cs=tinysrgb&dpr=1&w=700",
         description: "Mở rộng cổng USB, HDMI, thẻ nhớ và sạc."
     }
 ];
@@ -372,98 +372,6 @@ let selectedCategory = "Tất cả";
 
 const money = value =>
     value.toLocaleString("vi-VN") + " ₫";
-
-const phoneCaseVisual = `
-    <svg class="phone-case-visual" viewBox="0 0 220 150" role="img"
-         aria-label="Ốp lưng điện thoại">
-        <rect x="77" y="10" width="66" height="130" rx="14"
-              fill="#f8faff" stroke="#3157d5" stroke-width="5"/>
-        <rect x="85" y="20" width="50" height="110" rx="8"
-              fill="#dce6ff" stroke="#3157d5" stroke-width="3"/>
-        <circle cx="110" cy="18" r="3" fill="#3157d5"/>
-        <circle cx="100" cy="43" r="13" fill="#3157d5"/>
-        <circle cx="126" cy="43" r="13" fill="#3157d5" opacity=".55"/>
-        <circle cx="113" cy="69" r="13" fill="#3157d5" opacity=".78"/>
-        <path d="M92 111h36" stroke="#3157d5" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-`;
-
-function getAccessoryVisual(product) {
-    if (product.subcategory === "Ốp lưng") return phoneCaseVisual;
-
-    const visuals = {
-        "Tai nghe": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <path d="M65 79V67c0-25 18-42 45-42s45 17 45 42v12" fill="none"
-                      stroke="#3157d5" stroke-width="12" stroke-linecap="round"/>
-                <rect x="52" y="72" width="28" height="48" rx="14" fill="#18233b"/>
-                <rect x="140" y="72" width="28" height="48" rx="14" fill="#18233b"/>
-                <rect x="58" y="82" width="16" height="28" rx="8" fill="#3157d5"/>
-                <rect x="146" y="82" width="16" height="28" rx="8" fill="#3157d5"/>
-            </svg>`,
-        "Cáp sạc": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <path d="M30 112c20-10 41-8 58 4 29 20 62 1 102-23" fill="none"
-                      stroke="#3157d5" stroke-width="10" stroke-linecap="round"/>
-                <rect x="18" y="96" width="38" height="28" rx="6" fill="#18233b"/>
-                <rect x="167" y="70" width="38" height="28" rx="6" fill="#18233b"/>
-                <path d="M56 101h18v18H56zm111-26h18v18h-18z" fill="#f4f7ff"/>
-            </svg>`,
-        "Pin sạc": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="65" y="24" width="90" height="102" rx="16" fill="#eef3ff"
-                      stroke="#3157d5" stroke-width="5"/>
-                <rect x="96" y="15" width="28" height="12" rx="5" fill="#3157d5"/>
-                <path d="M112 46l-18 38h16l-9 30 31-43h-17l10-25z" fill="#3157d5"/>
-            </svg>`,
-        "Dán màn hình": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="78" y="10" width="64" height="130" rx="12" fill="#eef3ff"
-                      stroke="#3157d5" stroke-width="5"/>
-                <rect x="87" y="20" width="46" height="110" rx="7" fill="#cfe3ff"/>
-                <path d="M108 42l18 18-18 18-18-18z" fill="#fff" opacity=".9"/>
-                <path d="M96 123h28" stroke="#3157d5" stroke-width="4" stroke-linecap="round"/>
-            </svg>`,
-        "Máy ảnh": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="38" y="42" width="144" height="82" rx="10" fill="#18233b"/>
-                <rect x="70" y="27" width="52" height="24" rx="6" fill="#3157d5"/>
-                <circle cx="110" cy="84" r="31" fill="#eef3ff" stroke="#3157d5" stroke-width="6"/>
-                <circle cx="110" cy="84" r="15" fill="#3157d5"/>
-                <circle cx="161" cy="56" r="6" fill="#ffd166"/>
-            </svg>`,
-        "Chuột bàn phím": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="30" y="48" width="160" height="74" rx="10" fill="#eef3ff"
-                      stroke="#3157d5" stroke-width="5"/>
-                <g fill="#3157d5">
-                    <rect x="44" y="62" width="12" height="12" rx="3"/>
-                    <rect x="62" y="62" width="12" height="12" rx="3"/>
-                    <rect x="80" y="62" width="12" height="12" rx="3"/>
-                    <rect x="98" y="62" width="12" height="12" rx="3"/>
-                    <rect x="116" y="62" width="12" height="12" rx="3"/>
-                    <rect x="134" y="62" width="12" height="12" rx="3"/>
-                    <rect x="152" y="62" width="12" height="12" rx="3"/>
-                    <rect x="61" y="91" width="98" height="12" rx="6"/>
-                </g>
-            </svg>`,
-        "Phụ kiện điện thoại": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="72" y="18" width="76" height="114" rx="12" fill="#eef3ff"
-                      stroke="#3157d5" stroke-width="5"/>
-                <circle cx="110" cy="48" r="15" fill="#3157d5"/>
-                <path d="M110 63v48M86 88h48" stroke="#3157d5" stroke-width="8" stroke-linecap="round"/>
-            </svg>`,
-        "Laptop": `
-            <svg class="phone-case-visual" viewBox="0 0 220 150" role="img" aria-label="${product.name}">
-                <rect x="47" y="24" width="126" height="82" rx="8" fill="#18233b"/>
-                <rect x="57" y="34" width="106" height="62" rx="4" fill="#eef3ff"/>
-                <path d="M29 116h162l-12 16H41z" fill="#3157d5"/>
-            </svg>`
-    };
-
-    return visuals[product.subcategory] || visuals["Phụ kiện điện thoại"];
-}
 
 function getProductPrice(product, storage) {
     return product.price +
@@ -499,7 +407,8 @@ function loadCart() {
                     ...product,
                     price: getProductPrice(product, storage),
                     storage,
-                    quantity
+                    quantity,
+                    selected: savedItem.selected !== false
                 });
             }
 
@@ -514,10 +423,11 @@ function loadCart() {
 function saveCart() {
     localStorage.setItem(
         cartStorageKey,
-        JSON.stringify(cart.map(({ id, storage, quantity }) => ({
+        JSON.stringify(cart.map(({ id, storage, quantity, selected }) => ({
             id,
             storage,
-            quantity
+            quantity,
+            selected
         })))
     );
 }
@@ -546,9 +456,7 @@ function renderProducts() {
         filtered.map(product => `
             <article class="product-card">
                 <div class="product-image">
-                    ${product.id >= 27
-                        ? getAccessoryVisual(product)
-                        : `<img src="${product.image}" alt="${product.name}" loading="lazy">`}
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
                 </div>
                 <h3>${product.name}</h3>
                 <p class="description">${product.description}</p>
@@ -594,17 +502,20 @@ function addToCart(id, storage = null) {
 
     if (item) {
         item.quantity++;
+        item.selected = true;
     } else {
         cart.push({
             ...product,
             price: getProductPrice(product, storage),
             storage,
-            quantity: 1
+            quantity: 1,
+            selected: true
         });
     }
 
     saveCart();
-    window.location.href = "cart.html";
+    renderCart();
+    showToast("Đã thêm sản phẩm vào giỏ hàng!");
 }
 
 function changeQuantity(id, storage, amount) {
@@ -638,7 +549,8 @@ function renderCart() {
         (sum, item) => sum + item.quantity, 0
     );
 
-    const total = cart.reduce(
+    const selectedItems = cart.filter(item => item.selected);
+    const total = selectedItems.reduce(
         (sum, item) => sum + item.price * item.quantity, 0
     );
 
@@ -651,7 +563,7 @@ function renderCart() {
 
     if (cartCount) cartCount.textContent = count;
     if (cartTotal) cartTotal.textContent = money(total);
-    if (checkoutButton) checkoutButton.disabled = cart.length === 0;
+    if (checkoutButton) checkoutButton.disabled = selectedItems.length === 0;
     if (!cartItems) return;
 
     cartItems.innerHTML =
@@ -664,6 +576,11 @@ function renderCart() {
                </div>`
             : cart.map(item => `
                 <div class="cart-item">
+                    <input class="cart-select" type="checkbox"
+                        data-select="${item.id}"
+                        data-storage="${item.storage || ""}"
+                        aria-label="Chọn ${item.name} để đặt hàng"
+                        ${item.selected ? "checked" : ""}>
                     <div class="cart-product">
                         <div class="cart-product-image">
                             <img src="${item.image}" alt="" loading="lazy">
@@ -724,9 +641,7 @@ function openAccessoryModal(subcategory = null) {
     productList.innerHTML = filteredProducts.map(product => `
         <article class="accessory-modal-card">
             <div class="product-image">
-                ${product.id >= 27
-                    ? getAccessoryVisual(product)
-                    : `<img src="${product.image}" alt="${product.name}" loading="lazy">`}
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
             </div>
             <h3>${product.name}</h3>
             <p class="description">${product.description}</p>
@@ -771,8 +686,10 @@ document.addEventListener("click", event => {
 
     if (button.dataset.add) {
         const id = Number(button.dataset.add);
-        const storageSelect = button.closest(".product-card")
-            .querySelector(".storage-select");
+        const productCard = button.closest(".product-card");
+        const storageSelect = productCard
+            ? productCard.querySelector(".storage-select")
+            : null;
         addToCart(id, storageSelect ? storageSelect.value : null);
     }
 
@@ -820,6 +737,21 @@ document.addEventListener("keydown", event => {
 });
 
 document.addEventListener("change", event => {
+    if (event.target.matches(".cart-select")) {
+        const id = Number(event.target.dataset.select);
+        const storage = event.target.dataset.storage || null;
+        const item = cart.find(cartItem =>
+            cartItem.id === id && cartItem.storage === storage
+        );
+
+        if (item) {
+            item.selected = event.target.checked;
+            saveCart();
+            renderCart();
+        }
+        return;
+    }
+
     if (!event.target.matches(".storage-select")) return;
 
     const productId = Number(event.target.dataset.storage);
@@ -837,8 +769,9 @@ if (checkoutForm) {
     checkoutForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (cart.length === 0) {
-            showToast("Vui lòng thêm sản phẩm vào giỏ!");
+        const selectedItems = cart.filter(item => item.selected);
+        if (selectedItems.length === 0) {
+            showToast("Vui lòng chọn sản phẩm muốn đặt hàng!");
             return;
         }
 
@@ -846,8 +779,9 @@ if (checkoutForm) {
 
         if (!form.reportValidity()) return;
 
-        cart = [];
+        cart = cart.filter(item => !item.selected);
         saveCart();
+        renderCart();
         window.location.href = "thank-you.html";
     });
 }
