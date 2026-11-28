@@ -12,7 +12,7 @@ const port = Number(process.env.PORT || 3000);
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/database", databaseRoutes);
 app.use("/api/products", productRoutes);
-
+app.use(express.static(__dirname));
 app.get(["/", "/index.html"], (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
