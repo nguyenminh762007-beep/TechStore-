@@ -1,0 +1,385 @@
+/* =====================================================
+   TechStore Admin CSS  — public/admin.css
+   ===================================================== */
+
+/* ---- Reset / Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:   #1976d2;
+  --primary-dark: #1256a3;
+  --success:   #2e7d32;
+  --warning:   #f57c00;
+  --danger:    #c62828;
+  --info:      #0277bd;
+  --muted:     #6b7280;
+  --bg:        #f3f4f6;
+  --surface:   #ffffff;
+  --border:    #e5e7eb;
+  --text:      #111827;
+  --text2:     #374151;
+  --radius:    8px;
+  --shadow:    0 1px 4px rgba(0,0,0,.12);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.18);
+  --header-h:  60px;
+  --transition: .18s ease;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ---- Admin Header ---- */
+.admin-header {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--primary);
+  color: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.admin-header .logo {
+  height: 36px; width: auto; border-radius: 4px;
+}
+
+.admin-header h1 {
+  font-size: 1.15rem; font-weight: 700; flex: 1;
+}
+
+.admin-header .header-links a {
+  color: rgba(255,255,255,.85);
+  font-size: .875rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background var(--transition);
+}
+.admin-header .header-links a:hover {
+  background: rgba(255,255,255,.18); text-decoration: none;
+}
+
+/* ---- Main layout ---- */
+.admin-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ---- Stat cards ---- */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow-lg); }
+.stat-card.active { border-color: var(--primary); }
+
+.stat-card .stat-icon { font-size: 1.6rem; }
+.stat-card .stat-number {
+  font-size: 1.75rem; font-weight: 800; line-height: 1;
+}
+.stat-card .stat-label {
+  font-size: .78rem; color: var(--muted); font-weight: 500;
+  text-transform: uppercase; letter-spacing: .4px;
+}
+
+/* colour accents per card type */
+.stat-card--total .stat-number  { color: var(--primary); }
+.stat-card--revenue .stat-number { color: #7b1fa2; }
+.stat-card--pending .stat-number { color: #e65100; }
+.stat-card--shipping .stat-number { color: var(--warning); }
+.stat-card--delivered .stat-number { color: var(--success); }
+.stat-card--cancelled .stat-number { color: var(--danger); }
+
+/* ---- Toolbar ---- */
+.admin-toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-bottom: 16px;
+}
+
+.admin-toolbar input[type="search"],
+.admin-toolbar select {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  font-size: .9rem;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.admin-toolbar input[type="search"] { flex: 1; min-width: 200px; }
+.admin-toolbar input[type="search"]:focus,
+.admin-toolbar select:focus { border-color: var(--primary); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 16px;
+  border: none; border-radius: var(--radius);
+  font-size: .875rem; font-weight: 600;
+  transition: filter var(--transition), opacity var(--transition);
+}
+.btn:hover { filter: brightness(.92); }
+.btn:active { filter: brightness(.84); }
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--danger  { background: var(--danger);  color: #fff; }
+.btn--ghost   { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+/* ---- Table card ---- */
+.table-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.admin-table th {
+  background: #f9fafb;
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f9fafb; }
+
+.admin-table .col-code  { font-family: monospace; font-size: .82rem; color: var(--primary); font-weight: 600; }
+.admin-table .col-name  { font-weight: 600; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-table .col-phone { font-family: monospace; white-space: nowrap; }
+.admin-table .col-addr  { max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text2); }
+.admin-table .col-total { font-weight: 700; white-space: nowrap; color: var(--success); }
+.admin-table .col-time  { white-space: nowrap; color: var(--muted); font-size: .8rem; }
+.admin-table .col-act   { white-space: nowrap; }
+
+/* ---- Status badge ---- */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.status-badge--pending   { background: #fff3e0; color: #e65100; }
+.status-badge--confirmed { background: #e3f2fd; color: #1565c0; }
+.status-badge--shipping  { background: #fff8e1; color: #f57c00; }
+.status-badge--delivered { background: #e8f5e9; color: #2e7d32; }
+.status-badge--cancelled { background: #fce4ec; color: #c62828; }
+
+/* ---- Status select inside table ---- */
+.status-select {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background: var(--surface);
+  transition: border-color var(--transition);
+}
+.status-select:focus { border-color: var(--primary); }
+.status-select.saving { opacity: .5; pointer-events: none; }
+
+/* colour the select to match badge */
+.status-select[data-status="Chờ xác nhận"]  { background:#fff3e0; color:#e65100; border-color:#ffcc80; }
+.status-select[data-status="Đã xác nhận"]   { background:#e3f2fd; color:#1565c0; border-color:#90caf9; }
+.status-select[data-status="Đang giao hàng"]{ background:#fff8e1; color:#f57c00; border-color:#ffe082; }
+.status-select[data-status="Giao thành công"]{ background:#e8f5e9; color:#2e7d32; border-color:#a5d6a7; }
+.status-select[data-status="Đã hủy"]        { background:#fce4ec; color:#c62828; border-color:#ef9a9a; }
+
+/* ---- Pagination ---- */
+.pagination {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  font-size: .875rem;
+}
+.pagination .page-info { color: var(--muted); flex: 1; }
+.pagination .page-btn {
+  min-width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: .875rem;
+  transition: background var(--transition);
+}
+.pagination .page-btn:hover:not(:disabled) { background: var(--bg); }
+.pagination .page-btn:disabled { opacity: .4; cursor: default; }
+.pagination .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---- Empty state ---- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--muted);
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 1rem; }
+
+/* ---- Loading skeleton ---- */
+.skeleton-row td { padding: 16px 14px; }
+.skeleton-cell {
+  height: 14px; border-radius: 6px;
+  background: linear-gradient(90deg,#e5e7eb 25%,#f3f4f6 50%,#e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ---- Error banner ---- */
+.error-banner {
+  background: #fff3f3; border: 1px solid #fca5a5; color: #b91c1c;
+  border-radius: var(--radius); padding: 12px 16px; margin-bottom: 20px;
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .9rem;
+}
+.error-banner.hidden { display: none; }
+.error-banner svg { flex-shrink: 0; margin-top: 1px; }
+
+/* ---- Modal ---- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal-box {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  width: 100%; max-width: 640px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  transform: translateY(16px);
+  transition: transform .2s;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+
+.modal-header {
+  display: flex; align-items: center;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.modal-header h2 { flex: 1; font-size: 1.05rem; font-weight: 700; }
+.modal-close {
+  background: none; border: none;
+  font-size: 1.4rem; color: var(--muted); line-height: 1;
+  padding: 2px 6px; border-radius: 4px;
+  transition: background var(--transition);
+}
+.modal-close:hover { background: var(--bg); }
+
+.modal-body { overflow-y: auto; padding: 20px; flex: 1; }
+
+/* modal info grid */
+.order-info-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;
+  margin-bottom: 20px;
+}
+.order-info-row { display: flex; flex-direction: column; gap: 2px; }
+.order-info-row span:first-child { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.order-info-row span:last-child  { font-size: .9rem; font-weight: 600; }
+
+/* modal items table */
+.modal-items-table {
+  width: 100%; border-collapse: collapse; font-size: .875rem;
+}
+.modal-items-table th {
+  background: #f9fafb; padding: 8px 10px;
+  text-align: left; color: var(--muted);
+  border-bottom: 1px solid var(--border); font-size: .78rem;
+}
+.modal-items-table td {
+  padding: 10px; border-bottom: 1px solid var(--border);
+}
+.modal-items-table tr:last-child td { border-bottom: none; }
+.modal-total {
+  margin-top: 14px; text-align: right;
+  font-size: 1rem; font-weight: 800; color: var(--success);
+}
+
+/* ---- Toast ---- */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+  min-width: 260px; max-width: 380px;
+  background: #1f2937; color: #fff;
+  border-radius: 10px; padding: 12px 16px;
+  font-size: .875rem;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp .25s ease;
+}
+.toast--success { background: #14532d; }
+.toast--error   { background: #7f1d1d; }
+@keyframes slideUp { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .admin-main { padding: 16px 10px 40px; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .order-info-grid { grid-template-columns: 1fr; }
+  .admin-table th:nth-child(5),
+  .admin-table td:nth-child(5),
+  .admin-table th:nth-child(6),
+  .admin-table td:nth-child(6) { display: none; } /* hide address & payment on small */
+}
+
+@media (max-width: 480px) {
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .admin-header h1 { font-size: .95rem; }
+}
+

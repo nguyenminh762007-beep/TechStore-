@@ -1,3 +1,4 @@
+require("dotenv").config();
 
 const { getPool } = require('./config/database');
 

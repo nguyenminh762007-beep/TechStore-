@@ -1,5 +1,4 @@
-
-const products = [
+const defaultProducts = [
     {
         id: 1,
         name: "Laptop văn phòng",
@@ -368,6 +367,7 @@ const iphoneStorageSurcharges = {
     "256GB": 500000,
     "512GB": 1000000
 };
+let products = [...defaultProducts];
 let cart = loadCart();
 let selectedCategory = "Tất cả";
 let toastTimer = null;
@@ -423,7 +423,10 @@ function loadCart() {
         }
 
         return parsedCart.reduce((items, savedItem) => {
-            const product = products.find(item => item.id === savedItem.id);
+            const product = products.find(item => item.id === savedItem.id) ||
+                (savedItem.name
+                    ? products.find(item => item.name === savedItem.name)
+                    : undefined);
             const quantity = Number(savedItem.quantity);
 
             const storage = savedItem.storage ||
@@ -455,8 +458,9 @@ function loadCart() {
 function saveCart() {
     localStorage.setItem(
         cartStorageKey,
-        JSON.stringify(cart.map(({ id, storage, quantity, selected }) => ({
+        JSON.stringify(cart.map(({ id, name, storage, quantity, selected }) => ({
             id,
+            name,
             storage,
             quantity,
             selected
@@ -856,10 +860,67 @@ document.addEventListener("change", event => {
     }
 });
 
-// Đặt hàng mô phỏng, lưu tóm tắt đơn tạm vào localStorage để hiển thị ở thank-you.html
+async function loadProductsFromApi() {
+    if (!window.location || !String(window.location.protocol || "").startsWith("http")) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/products");
+        if (!response.ok) return;
+
+        const result = await response.json();
+        if (!result || !result.success || !Array.isArray(result.data) || result.data.length === 0) {
+            return;
+        }
+
+        products = result.data.map(item => ({
+            id: Number(item.id),
+            name: item.name,
+            category: item.category || "Phụ kiện",
+            subcategory: item.subcategory || null,
+            price: Number(item.price),
+            image: item.image || fallbackProductImage,
+            description: item.description || ""
+        }));
+
+        cart = loadCart();
+        saveCart();
+        renderProducts();
+        renderCart();
+    } catch (error) {
+        console.warn("Không thể tải sản phẩm từ API, đang dùng danh mục mặc định:", error.message);
+    }
+}
+
+function buildLocalOrder(form, selectedItems) {
+    return {
+        code: "TS" + String(Date.now()).slice(-6),
+        createdAt: new Date().toISOString(),
+        status: "Chờ xác nhận (Demo)",
+        customer: form.customer.value.trim(),
+        phone: form.phone.value.trim(),
+        address: form.address ? form.address.value.trim() : "",
+        payment: form.payment ? form.payment.value : "Thanh toán khi nhận hàng (COD)",
+        note: form.note ? form.note.value.trim() : "",
+        items: selectedItems.map(({ name, storage, price, quantity }) => ({
+            name,
+            storage,
+            price,
+            quantity
+        })),
+        total: selectedItems.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0
+        ),
+        savedToServer: false
+    };
+}
+
+// Gửi đơn hàng lên SQL Server qua POST /api/orders, tự động fallback cục bộ nếu backend offline
 const checkoutForm = document.getElementById("checkout-form");
 if (checkoutForm) {
-    checkoutForm.addEventListener("submit", event => {
+    checkoutForm.addEventListener("submit", async event => {
         event.preventDefault();
 
         const selectedItems = cart.filter(item => item.selected);
@@ -869,85 +930,152 @@ if (checkoutForm) {
         }
 
         const form = event.currentTarget;
-
         if (!form.reportValidity()) return;
 
-        const order = {
-            code: "TS" + String(Date.now()).slice(-6),
-            createdAt: new Date().toISOString(),
+        const submitButton = form.querySelector("button[type='submit']");
+        const originalButtonText = submitButton ? submitButton.textContent : "";
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Đang gửi đơn hàng...";
+        }
+
+        const payload = {
             customer: form.customer.value.trim(),
             phone: form.phone.value.trim(),
             address: form.address ? form.address.value.trim() : "",
             payment: form.payment ? form.payment.value : "Thanh toán khi nhận hàng (COD)",
             note: form.note ? form.note.value.trim() : "",
-            items: selectedItems.map(({ name, storage, price, quantity }) => ({
-                name,
+            items: selectedItems.map(({ id, storage, quantity }) => ({
+                id,
                 storage,
-                price,
                 quantity
-            })),
-            total: selectedItems.reduce(
-                (sum, item) => sum + item.price * item.quantity,
-                0
-            )
+            }))
         };
 
-        localStorage.setItem(lastOrderStorageKey, JSON.stringify(order));
+        let savedOrder = null;
+
+        try {
+            if (window.location && String(window.location.protocol || "").startsWith("http")) {
+                const response = await fetch("/api/orders", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json().catch(() => null);
+
+                if (response.ok && result && result.success && result.data) {
+                    savedOrder = { ...result.data, savedToServer: true };
+                } else if (response.status >= 400 && response.status < 500) {
+                    showToast((result && result.message) || "Thông tin đơn hàng chưa hợp lệ.");
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalButtonText;
+                    }
+                    return;
+                }
+            }
+        } catch (error) {
+            console.warn("Không thể gửi đơn hàng lên backend, chuyển sang chế độ cục bộ:", error.message);
+        }
+
+        if (!savedOrder) {
+            savedOrder = buildLocalOrder(form, selectedItems);
+        }
+
+        localStorage.setItem(lastOrderStorageKey, JSON.stringify(savedOrder));
         cart = cart.filter(item => !item.selected);
         saveCart();
         renderCart();
-        window.location.href = "thank-you.html";
+
+        const targetUrl = savedOrder.savedToServer
+            ? `thank-you.html?code=${encodeURIComponent(savedOrder.code)}`
+            : "thank-you.html";
+        window.location.href = targetUrl;
     });
 }
 
-function renderLastOrder() {
+async function renderLastOrder() {
     const container = document.getElementById("order-summary");
     if (!container) return;
 
-    const savedOrder = localStorage.getItem(lastOrderStorageKey);
-    if (!savedOrder) return;
+    let order = null;
+    const orderCode = window.location && window.location.search
+        ? new URLSearchParams(window.location.search).get("code")
+        : null;
 
-    try {
-        const order = JSON.parse(savedOrder);
-        if (!order || !Array.isArray(order.items) || order.items.length === 0) {
+    if (orderCode && window.location && String(window.location.protocol || "").startsWith("http")) {
+        try {
+            const response = await fetch(`/api/orders/${encodeURIComponent(orderCode)}`);
+            if (response.ok) {
+                const result = await response.json();
+                if (result && result.success && result.data) {
+                    order = { ...result.data, savedToServer: true };
+                    localStorage.setItem(lastOrderStorageKey, JSON.stringify(order));
+                }
+            }
+        } catch (error) {
+            console.warn("Không thể tải đơn hàng từ server, dùng bản lưu cục bộ:", error.message);
+        }
+    }
+
+    if (!order) {
+        const savedOrder = localStorage.getItem(lastOrderStorageKey);
+        if (!savedOrder) return;
+
+        try {
+            order = JSON.parse(savedOrder);
+        } catch (error) {
+            console.error("Không thể đọc thông tin đơn hàng gần nhất:", error);
             return;
         }
-
-        const formattedTime = order.createdAt
-            ? new Date(order.createdAt).toLocaleString("vi-VN")
-            : "";
-
-        container.innerHTML = `
-            <div class="order-summary-header">
-                <strong>Mã đơn: <span class="order-code">#${escapeHtml(order.code)}</span></strong>
-                <span>${escapeHtml(formattedTime)}</span>
-            </div>
-            <div class="order-meta">
-                <div><span>Khách hàng:</span> ${escapeHtml(order.customer)}</div>
-                <div><span>Số điện thoại:</span> ${escapeHtml(order.phone)}</div>
-                ${order.address ? `<div><span>Địa chỉ:</span> ${escapeHtml(order.address)}</div>` : ""}
-                ${order.payment ? `<div><span>Thanh toán:</span> ${escapeHtml(order.payment)}</div>` : ""}
-                ${order.note ? `<div><span>Ghi chú:</span> ${escapeHtml(order.note)}</div>` : ""}
-            </div>
-            <ul class="order-items-list">
-                ${order.items.map(item => `
-                    <li>
-                        <span>
-                            ${escapeHtml(item.name)}${item.storage ? ` (${escapeHtml(item.storage)})` : ""} × ${Number(item.quantity)}
-                        </span>
-                        <strong>${money(Number(item.price) * Number(item.quantity))}</strong>
-                    </li>
-                `).join("")}
-            </ul>
-            <div class="order-summary-total">
-                <span>Tổng thanh toán</span>
-                <strong>${money(Number(order.total))}</strong>
-            </div>
-        `;
-        container.hidden = false;
-    } catch (error) {
-        console.error("Không thể đọc thông tin đơn hàng gần nhất:", error);
     }
+
+    if (!order || !Array.isArray(order.items) || order.items.length === 0) {
+        return;
+    }
+
+    const formattedTime = order.createdAt
+        ? new Date(order.createdAt).toLocaleString("vi-VN")
+        : "";
+    const badgeClass = order.savedToServer ? "server" : "demo";
+    const badgeLabel = order.savedToServer
+        ? "Đã lưu SQL Server"
+        : "Lưu cục bộ (Demo)";
+
+    const noteEl = document.getElementById("thank-you-note");
+    if (noteEl && order.savedToServer) {
+        noteEl.textContent = "Đơn hàng của bạn đã được ghi nhận vào cơ sở dữ liệu SQL Server.";
+    }
+
+    container.innerHTML = `
+        <div class="order-summary-header">
+            <strong>Mã đơn: <span class="order-code">#${escapeHtml(order.code)}</span></strong>
+            <span class="order-source-badge ${badgeClass}">${badgeLabel}</span>
+            <span>${escapeHtml(formattedTime)}</span>
+        </div>
+        <div class="order-meta">
+            <div><span>Khách hàng:</span> ${escapeHtml(order.customer)}</div>
+            <div><span>Số điện thoại:</span> ${escapeHtml(order.phone)}</div>
+            ${order.address ? `<div><span>Địa chỉ:</span> ${escapeHtml(order.address)}</div>` : ""}
+            ${order.payment ? `<div><span>Thanh toán:</span> ${escapeHtml(order.payment)}</div>` : ""}
+            ${order.note ? `<div><span>Ghi chú:</span> ${escapeHtml(order.note)}</div>` : ""}
+        </div>
+        <ul class="order-items-list">
+            ${order.items.map(item => `
+                <li>
+                    <span>
+                        ${escapeHtml(item.name)}${item.storage ? ` (${escapeHtml(item.storage)})` : ""} × ${Number(item.quantity)}
+                    </span>
+                    <strong>${money(Number(item.price) * Number(item.quantity))}</strong>
+                </li>
+            `).join("")}
+        </ul>
+        <div class="order-summary-total">
+            <span>Tổng thanh toán</span>
+            <strong>${money(Number(order.total))}</strong>
+        </div>
+    `;
+    container.hidden = false;
 }
 
 document.addEventListener("error", event => {
@@ -961,3 +1089,4 @@ document.addEventListener("error", event => {
 renderProducts();
 renderCart();
 renderLastOrder();
+loadProductsFromApi();

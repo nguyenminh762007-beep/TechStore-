@@ -1,9 +1,18 @@
 const { getPool, sql } = require("../config/database");
+const { ensureDatabaseSchema } = require("./schema");
 
 async function getProducts() {
+    await ensureDatabaseSchema();
     const pool = await getPool();
     const result = await pool.request().query(`
-        SELECT ProductID AS id, ProductName AS name, Price AS price
+        SELECT
+            ProductID AS id,
+            ProductName AS name,
+            Category AS category,
+            Subcategory AS subcategory,
+            Price AS price,
+            ImageUrl AS image,
+            Description AS description
         FROM dbo.Products
         ORDER BY ProductID
     `);
@@ -11,39 +20,66 @@ async function getProducts() {
     return result.recordset.map((product) => ({
         id: product.id,
         name: product.name,
-        price: Number(product.price)
+        category: product.category || "Phụ kiện",
+        subcategory: product.subcategory || null,
+        price: Number(product.price),
+        image: product.image || "",
+        description: product.description || ""
     }));
 }
 
-async function saveProduct(name, price) {
+async function saveProduct({ name, price, category = null, subcategory = null, image = null, description = null }) {
+    await ensureDatabaseSchema();
     const pool = await getPool();
     const existing = await pool.request()
-        .input("name", sql.NVarChar(50), name)
+        .input("name", sql.NVarChar(100), name)
         .query(`
             SELECT TOP 1
                 ProductID AS id,
                 ProductName AS name,
-                Price AS price
+                Category AS category,
+                Subcategory AS subcategory,
+                Price AS price,
+                ImageUrl AS image,
+                Description AS description
             FROM dbo.Products
             WHERE ProductName = @name
         `);
 
     if (existing.recordset.length > 0) {
+        const row = existing.recordset[0];
         return {
             created: false,
-            id: existing.recordset[0].id,
-            name: existing.recordset[0].name,
-            price: Number(existing.recordset[0].price)
+            id: row.id,
+            name: row.name,
+            category: row.category || "Phụ kiện",
+            subcategory: row.subcategory || null,
+            price: Number(row.price),
+            image: row.image || "",
+            description: row.description || ""
         };
     }
 
     const inserted = await pool.request()
-        .input("name", sql.NVarChar(50), name)
+        .input("name", sql.NVarChar(100), name)
+        .input("category", sql.NVarChar(50), category)
+        .input("subcategory", sql.NVarChar(80), subcategory)
         .input("price", sql.Decimal(18, 2), price)
+        .input("image", sql.NVarChar(500), image)
+        .input("description", sql.NVarChar(500), description)
         .query(`
-            INSERT INTO dbo.Products (ProductName, Price)
-            OUTPUT INSERTED.ProductID, INSERTED.ProductName, INSERTED.Price
-            VALUES (@name, @price)
+            INSERT INTO dbo.Products (
+                ProductName, Category, Subcategory, Price, ImageUrl, Description
+            )
+            OUTPUT
+                INSERTED.ProductID AS id,
+                INSERTED.ProductName AS name,
+                INSERTED.Category AS category,
+                INSERTED.Subcategory AS subcategory,
+                INSERTED.Price AS price,
+                INSERTED.ImageUrl AS image,
+                INSERTED.Description AS description
+            VALUES (@name, @category, @subcategory, @price, @image, @description)
         `);
 
     const product = inserted.recordset[0];
@@ -51,7 +87,11 @@ async function saveProduct(name, price) {
         created: true,
         id: product.id,
         name: product.name,
-        price: Number(product.price)
+        category: product.category || "Phụ kiện",
+        subcategory: product.subcategory || null,
+        price: Number(product.price),
+        image: product.image || "",
+        description: product.description || ""
     };
 }
 

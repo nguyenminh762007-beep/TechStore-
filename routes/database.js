@@ -15,8 +15,7 @@ router.get("/test", async (req, res) => {
         console.error("Database test failed:", error.message);
         res.status(503).json({
             success: false,
-            message: "Unable to connect to SQL Server.",
-            error: error.message
+            message: "Unable to connect to SQL Server."
         });
     }
 });

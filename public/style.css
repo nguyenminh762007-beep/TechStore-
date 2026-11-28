@@ -884,6 +884,23 @@ body.modal-open {
     font-weight: 800;
 }
 
+.order-source-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.order-source-badge.server {
+    background: #e7f7ed;
+    color: #24854a;
+}
+
+.order-source-badge.demo {
+    background: #eef3ff;
+    color: var(--primary);
+}
+
 .order-meta {
     display: grid;
     gap: 5px;
