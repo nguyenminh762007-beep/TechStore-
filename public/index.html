@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -50,7 +49,7 @@
                     <span class="accessory-icon" aria-hidden="true">
                         <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=150&amp;q=80" alt="">
                     </span>
-                    <span>Phụ kiện Apple</span>
+                    <span>Tai nghe &amp; Apple</span>
                 </button>
                 <button class="accessory-card" type="button" data-accessory="Cáp sạc">
                     <span class="accessory-icon" aria-hidden="true">
@@ -118,12 +117,19 @@
                     <p class="eyebrow">BỘ SƯU TẬP</p>
                     <h2>Sản phẩm nổi bật</h2>
                 </div>
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="Tìm kiếm sản phẩm..."
-                    aria-label="Tìm kiếm sản phẩm"
-                >
+                <div class="product-controls">
+                    <input
+                        id="search"
+                        type="search"
+                        placeholder="Tìm kiếm sản phẩm..."
+                        aria-label="Tìm kiếm sản phẩm"
+                    >
+                    <select id="sort-price" aria-label="Sắp xếp sản phẩm">
+                        <option value="default">Sắp xếp: Mặc định</option>
+                        <option value="price-asc">Giá: Thấp đến cao</option>
+                        <option value="price-desc">Giá: Cao đến thấp</option>
+                    </select>
+                </div>
             </div>
 
             <div class="categories">

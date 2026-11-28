@@ -12,9 +12,13 @@ const port = Number(process.env.PORT || 3000);
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/database", databaseRoutes);
 app.use("/api/products", productRoutes);
-app.use(express.static(__dirname));
+const publicDir = path.join(__dirname, "public");
+app.use(express.static(publicDir));
 app.get(["/", "/index.html"], (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
+    res.sendFile(path.join(publicDir, "index.html"));
+});
+app.get("/QuanLyWebBanHang.html", (req, res) => {
+    res.redirect(301, "/index.html");
 });
 
 app.use((req, res) => {

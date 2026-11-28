@@ -8,12 +8,12 @@
 </head>
 <body>
     <header>
-        <a href="QuanLyWebBanHang.html" class="logo" aria-label="TechStore - Trang chủ">
+        <a href="index.html" class="logo" aria-label="TechStore - Trang chủ">
             <img class="logo-image" src="assets/techstore-logo.png"
                  alt="TechStore - Mua sắm công nghệ dễ dàng">
         </a>
         <nav>
-            <a href="QuanLyWebBanHang.html">Trang chủ</a>
+            <a href="index.html">Trang chủ</a>
             <a href="index.html#products">Sản phẩm</a>
             <a href="index.html#footer">Liên hệ</a>
         </nav>
@@ -37,7 +37,7 @@
                 <section class="cart-content" aria-labelledby="cart-items-heading">
                     <div class="cart-heading">
                         <h2 id="cart-items-heading">Sản phẩm trong giỏ</h2>
-                        <a href="QuanLyWebBanHang.html">← Tiếp tục mua sắm</a>
+                        <a href="index.html">← Tiếp tục mua sắm</a>
                     </div>
                     <div id="cart-items"></div>
                 </section>
@@ -58,6 +58,20 @@
                                placeholder="Nhập số điện thoại"
                                type="tel" required pattern="[0-9]{10,11}"
                                title="Nhập số điện thoại gồm 10 hoặc 11 chữ số">
+                        <label for="address">Địa chỉ giao hàng</label>
+                        <input id="address" name="address"
+                               placeholder="Số nhà, đường, phường/xã, tỉnh/thành"
+                               required maxlength="200">
+                        <label for="payment">Phương thức thanh toán</label>
+                        <select id="payment" name="payment">
+                            <option value="Thanh toán khi nhận hàng (COD)">Thanh toán khi nhận hàng (COD)</option>
+                            <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+                            <option value="Ví điện tử (MoMo / ZaloPay)">Ví điện tử (MoMo / ZaloPay)</option>
+                        </select>
+                        <label for="order-note">Ghi chú (tùy chọn)</label>
+                        <textarea id="order-note" name="note" rows="2"
+                                  placeholder="Ví dụ: Giao giờ hành chính..."
+                                  maxlength="300"></textarea>
                         <button class="primary-button" type="submit">
                             Đặt hàng thử nghiệm
                         </button>
