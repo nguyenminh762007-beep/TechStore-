@@ -8,6 +8,46 @@ const {
 } = require("../services/adminOrders");
 
 const router = express.Router();
+const {
+    clearSessionCookie,
+    createSession,
+    destroySession,
+    isAuthenticated,
+    requireAdmin,
+    sessionCookie,
+    verifyCredentials
+} = require("../services/adminAuth");
+
+router.post("/login", (req, res) => {
+    const username = typeof req.body?.username === "string" ? req.body.username.trim() : "";
+    const password = typeof req.body?.password === "string" ? req.body.password : "";
+
+    if (!verifyCredentials(username, password)) {
+        return res.status(401).json({
+            success: false,
+            message: "Tên đăng nhập hoặc mật khẩu không đúng."
+        });
+    }
+
+    const token = createSession(username);
+    res.setHeader("Set-Cookie", sessionCookie(token));
+    res.json({ success: true, message: "Đăng nhập thành công.", data: { username } });
+});
+
+router.get("/session", (req, res) => {
+    if (!isAuthenticated(req)) {
+        return res.status(401).json({ success: false, authenticated: false });
+    }
+    res.json({ success: true, authenticated: true });
+});
+
+router.post("/logout", (req, res) => {
+    destroySession(req);
+    res.setHeader("Set-Cookie", clearSessionCookie());
+    res.json({ success: true, message: "Đã đăng xuất." });
+});
+
+router.use(requireAdmin);
 
 // GET /api/admin/orders?page=1&limit=20&status=Chờ xác nhận
 router.get("/orders", async (req, res) => {

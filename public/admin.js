@@ -52,6 +52,12 @@ const modalBody     = document.getElementById("modal-body");
 const modalTitle    = document.getElementById("modal-title");
 const modalClose    = document.getElementById("modal-close");
 const toastContainer= document.getElementById("toast-container");
+const loginOverlay  = document.getElementById("login-overlay");
+const loginForm     = document.getElementById("login-form");
+const loginError    = document.getElementById("login-error");
+const loginSubmit   = document.getElementById("login-submit");
+const adminContent  = document.getElementById("admin-content");
+const logoutBtn     = document.getElementById("logout-btn");
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 function formatCurrency(n) {
@@ -121,6 +127,59 @@ async function apiFetch(path, options = {}) {
   if (!res.ok) throw Object.assign(new Error(data.message || "Lỗi server"), { status: res.status });
   return data;
 }
+
+async function checkSession() {
+  try {
+    const res = await fetch("/api/admin/session");
+    if (!res.ok) throw new Error("unauthorized");
+    loginOverlay.classList.add("hidden");
+    adminContent.hidden = false;
+    loadStats();
+    loadOrders();
+  } catch {
+    loginOverlay.classList.remove("hidden");
+    adminContent.hidden = true;
+  }
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  loginError.textContent = "";
+  loginSubmit.disabled = true;
+  loginSubmit.textContent = "Đang đăng nhập...";
+
+  const form = new FormData(loginForm);
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: form.get("username"),
+        password: form.get("password"),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || "Đăng nhập thất bại.");
+
+    loginOverlay.classList.add("hidden");
+    adminContent.hidden = false;
+    loginForm.reset();
+    loadStats();
+    loadOrders();
+  } catch (error) {
+    loginError.textContent = error.message;
+  } finally {
+    loginSubmit.disabled = false;
+    loginSubmit.textContent = "Đăng nhập";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+  adminContent.hidden = true;
+  loginOverlay.classList.remove("hidden");
+  document.getElementById("admin-password").value = "";
+});
 
 // ── Stat cards ─────────────────────────────────────────────────────────────
 async function loadStats() {
@@ -322,8 +381,7 @@ limitSelect.addEventListener("change", () => {
 });
 
 refreshBtn.addEventListener("click", () => {
-  loadStats();
-  loadOrders();
+  checkSession();
 });
 
 // ── Status update ──────────────────────────────────────────────────────────

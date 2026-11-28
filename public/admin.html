@@ -14,12 +14,13 @@
   <img src="assets/techstore-logo.png" alt="TechStore" class="logo" />
   <h1>🛠️ Quản lý đơn hàng</h1>
   <nav class="header-links">
+    <button type="button" id="logout-btn" class="logout-btn">Đăng xuất</button>
     <a href="index.html">← Trang chủ</a>
   </nav>
 </header>
 
 <!-- ============ MAIN ============ -->
-<main class="admin-main">
+<main class="admin-main" id="admin-content" hidden>
 
   <!-- Error banner (hidden by default) -->
   <div id="error-banner" class="error-banner hidden" role="alert">
@@ -100,6 +101,21 @@
     </div>
   </div>
 </main>
+
+<!-- ============ LOGIN OVERLAY ============ -->
+<div class="login-overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <form class="login-box" id="login-form">
+    <img src="assets/techstore-logo.png" alt="TechStore" class="login-logo" />
+    <h2 id="login-title">Đăng nhập quản trị</h2>
+    <p class="login-description">Vui lòng nhập tài khoản quản trị viên.</p>
+    <label for="admin-username">Tên đăng nhập</label>
+    <input id="admin-username" name="username" autocomplete="username" required />
+    <label for="admin-password">Mật khẩu</label>
+    <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+    <p class="login-error" id="login-error" role="alert"></p>
+    <button type="submit" class="login-submit" id="login-submit">Đăng nhập</button>
+  </form>
+</div>
 
 <!-- ============ ORDER DETAIL MODAL ============ -->
 <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
