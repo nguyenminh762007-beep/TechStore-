@@ -105,7 +105,7 @@ async function createOrder({ customer, phone, address, payment, note = "", items
             .input("totalAmount", sql.Decimal(18, 2), totalAmount)
             .query(`
                 INSERT INTO dbo.Orders (
-                    OrderCode, CustomerName, Phone, ShippingAddress, PaymentMethod, Note, TotalAmount
+                    OrderCode, CustomerName, Phone, ShippingAddress, PaymentMethod, Note, TotalAmount, Status
                 )
                 OUTPUT
                     INSERTED.OrderID AS orderId,
@@ -113,7 +113,8 @@ async function createOrder({ customer, phone, address, payment, note = "", items
                     INSERTED.Status AS status,
                     INSERTED.CreatedAt AS createdAt
                 VALUES (
-                    @orderCode, @customerName, @phone, @shippingAddress, @paymentMethod, @note, @totalAmount
+                    @orderCode, @customerName, @phone, @shippingAddress, @paymentMethod, @note, @totalAmount,
+                    N'Chờ xác nhận'
                 )
             `);
 

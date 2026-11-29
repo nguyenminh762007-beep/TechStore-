@@ -6,9 +6,12 @@
 "use strict";
 
 // ── Constants ──────────────────────────────────────────────────────────────
-const API_BASE = window.location.port === "3000"
-  ? "/api/admin"
-  : `http://${window.location.hostname}:3000/api/admin`;
+const API_HOSTNAME =
+  window.location.hostname || "localhost";
+const API_BASE =
+  window.location.port === "3000"
+    ? "/api/admin"
+    : `http://${API_HOSTNAME}:3000/api/admin`;
 
 const VALID_STATUSES = [
   "Chờ xác nhận",
@@ -542,6 +545,10 @@ document.addEventListener("keydown", e => {
 });
 
 // ── Init ───────────────────────────────────────────────────────────────────
-loadStats();
-loadOrders();
+if (window.location.protocol === "file:") {
+  window.location.replace("http://localhost:3000/admin.html");
+} else {
+  loadStats();
+  loadOrders();
+}
 
