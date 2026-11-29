@@ -13,6 +13,30 @@ const app = express();
 const port = Number(process.env.PORT || 3000);
 
 app.use(express.json({ limit: "1mb" }));
+
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    const allowedOrigins = new Set([
+        `http://localhost:${port}`,
+        `http://127.0.0.1:${port}`,
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ]);
+
+    if (origin && allowedOrigins.has(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader("Vary", "Origin");
+    }
+
+    if (req.method === "OPTIONS") {
+        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,DELETE,OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        return res.sendStatus(204);
+    }
+    next();
+});
+
 app.use("/api/database", databaseRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);

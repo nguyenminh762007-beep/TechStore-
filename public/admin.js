@@ -6,7 +6,9 @@
 "use strict";
 
 // ── Constants ──────────────────────────────────────────────────────────────
-const API_BASE = "/api/admin";
+const API_BASE = window.location.port === "3000"
+  ? "/api/admin"
+  : `http://${window.location.hostname}:3000/api/admin`;
 
 const VALID_STATUSES = [
   "Chờ xác nhận",
@@ -121,6 +123,7 @@ function hideError() {
 async function apiFetch(path, options = {}) {
   const res = await fetch(API_BASE + path, {
     headers: { "Content-Type": "application/json" },
+    credentials: "include",
     ...options,
   });
   const data = await res.json().catch(() => ({}));
@@ -130,7 +133,7 @@ async function apiFetch(path, options = {}) {
 
 async function checkSession() {
   try {
-    const res = await fetch("/api/admin/session");
+    const res = await fetch(API_BASE + "/session", { credentials: "include" });
     if (!res.ok) throw new Error("unauthorized");
     loginOverlay.classList.add("hidden");
     adminContent.hidden = false;
@@ -150,8 +153,9 @@ loginForm.addEventListener("submit", async (event) => {
 
   const form = new FormData(loginForm);
   try {
-    const res = await fetch("/api/admin/login", {
+    const res = await fetch(API_BASE + "/login", {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         username: form.get("username"),
@@ -175,7 +179,10 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 logoutBtn.addEventListener("click", async () => {
-  await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+  await fetch(API_BASE + "/logout", {
+    method: "POST",
+    credentials: "include",
+  }).catch(() => {});
   adminContent.hidden = true;
   loginOverlay.classList.remove("hidden");
   document.getElementById("admin-password").value = "";
