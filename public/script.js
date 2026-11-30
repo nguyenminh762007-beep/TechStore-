@@ -372,6 +372,7 @@ let cart = loadCart();
 let selectedCategory = "Tất cả";
 let toastTimer = null;
 let lastFocusedElement = null;
+let lastProductDetailElement = null;
 
 const fallbackProductImage =
     "data:image/svg+xml;charset=UTF-8," +
@@ -500,7 +501,7 @@ function renderProducts() {
 
     productList.innerHTML =
         filtered.map(product => `
-            <article class="product-card">
+            <article class="product-card" data-product-detail="${product.id}">
                 <div class="product-image">
                     <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
                 </div>
@@ -702,7 +703,7 @@ function openAccessoryModal(subcategory = null) {
 
     title.textContent = subcategory || "Tất cả phụ kiện";
     productList.innerHTML = filteredProducts.map(product => `
-        <article class="accessory-modal-card">
+        <article class="accessory-modal-card" data-product-detail="${product.id}">
             <div class="product-image">
                 <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
             </div>
@@ -735,8 +736,88 @@ function closeAccessoryModal() {
     lastFocusedElement = null;
 }
 
+async function openProductDetail(id) {
+    const modal = document.getElementById("product-detail-modal");
+    const content = document.getElementById("product-detail-content");
+    if (!modal || !content) return;
+
+    const localProduct = products.find(product => product.id === id);
+    if (!localProduct) return;
+
+    let product = localProduct;
+    try {
+        const response = await fetch(`/api/products/${id}`);
+        if (response.ok) {
+            const result = await response.json();
+            if (result.success && result.data) product = result.data;
+        }
+    } catch (error) {
+        console.warn("Không thể tải mô tả chi tiết mới nhất:", error.message);
+    }
+
+    lastProductDetailElement = document.activeElement;
+    const description = product.description ||
+        "Chưa có mô tả chi tiết cho sản phẩm này.";
+    const detailCategory = product.subcategory || product.category;
+
+    content.innerHTML = `
+        <div class="product-detail-grid">
+            <div class="product-detail-image">
+                <img src="${escapeHtml(product.image || fallbackProductImage)}"
+                    alt="${escapeHtml(product.name)}">
+            </div>
+            <div class="product-detail-info">
+                <p class="product-detail-meta">${escapeHtml(detailCategory)}</p>
+                <h2 id="product-detail-name">${escapeHtml(product.name)}</h2>
+                <p class="product-detail-description">${escapeHtml(description)}</p>
+                ${product.category === "iPhone" ? `
+                    <label class="storage-label" for="detail-storage-${product.id}">
+                        Dung lượng
+                    </label>
+                    <select class="storage-select" id="detail-storage-${product.id}"
+                        data-storage="${product.id}">
+                        ${iphoneStorageOptions.map(storage =>
+                            `<option value="${storage}">${storage}</option>`
+                        ).join("")}
+                    </select>
+                ` : ""}
+                <p class="price">${money(getProductPrice(
+                    product,
+                    product.category === "iPhone" ? "128GB" : null
+                ))}</p>
+                <button class="add-button" data-add-detail="${product.id}">
+                    + Thêm vào giỏ
+                </button>
+            </div>
+        </div>
+    `;
+
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".product-detail-close").focus();
+}
+
+function closeProductDetail() {
+    const modal = document.getElementById("product-detail-modal");
+    if (!modal || modal.hidden) return;
+
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+
+    if (lastProductDetailElement &&
+        typeof lastProductDetailElement.focus === "function") {
+        lastProductDetailElement.focus();
+    }
+    lastProductDetailElement = null;
+}
+
 // Xử lý các nút bằng event delegation
 document.addEventListener("click", event => {
+    if (event.target.closest("[data-close-product-detail]")) {
+        closeProductDetail();
+        return;
+    }
+
     if (event.target.closest("[data-close-accessories]")) {
         closeAccessoryModal();
         return;
@@ -755,6 +836,15 @@ document.addEventListener("click", event => {
         return;
     }
 
+    if (button.dataset.addDetail) {
+        const id = Number(button.dataset.addDetail);
+        const storageSelect = button.closest(".product-detail-info")
+            ?.querySelector(".storage-select");
+        addToCart(id, storageSelect ? storageSelect.value : null);
+        closeProductDetail();
+        return;
+    }
+
     if (button.dataset.add) {
         const id = Number(button.dataset.add);
         const productCard = button.closest(".product-card");
@@ -762,6 +852,7 @@ document.addEventListener("click", event => {
             ? productCard.querySelector(".storage-select")
             : null;
         addToCart(id, storageSelect ? storageSelect.value : null);
+        return;
     }
 
     if (button.dataset.minus) {
@@ -809,6 +900,15 @@ document.addEventListener("click", event => {
     }
 });
 
+document.addEventListener("click", event => {
+    if (event.target.closest("[data-add], [data-add-detail], select, button")) return;
+
+    const detailCard = event.target.closest("[data-product-detail]");
+    if (detailCard) {
+        openProductDetail(Number(detailCard.dataset.productDetail));
+    }
+});
+
 const searchInput = document.getElementById("search");
 if (searchInput) {
     searchInput.addEventListener("input", renderProducts);
@@ -820,7 +920,9 @@ if (sortPriceSelect) {
 }
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeAccessoryModal();
+    if (event.key !== "Escape") return;
+    closeProductDetail();
+    closeAccessoryModal();
 });
 
 document.addEventListener("change", event => {
@@ -853,7 +955,11 @@ document.addEventListener("change", event => {
 
     const productId = Number(event.target.dataset.storage);
     const product = products.find(item => item.id === productId);
-    const price = event.target.closest(".product-card").querySelector(".price");
+    const card = event.target.closest(".product-card");
+    const detail = event.target.closest(".product-detail-info");
+    const price = card
+        ? card.querySelector(".price")
+        : detail?.querySelector(".price");
 
     if (product && price) {
         price.textContent = money(getProductPrice(product, event.target.value));

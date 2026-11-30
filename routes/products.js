@@ -1,5 +1,5 @@
 const express = require("express");
-const { getProducts, saveProduct } = require("../services/products");
+const { getProducts, getProductById, saveProduct } = require("../services/products");
 
 const router = express.Router();
 
@@ -15,6 +15,37 @@ router.get("/", async (req, res) => {
         res.status(500).json({
             success: false,
             message: "Không thể đọc sản phẩm từ SQL Server."
+        });
+    }
+});
+
+router.get("/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            success: false,
+            message: "ID sản phẩm không hợp lệ."
+        });
+    }
+
+    try {
+        const product = await getProductById(id);
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Không tìm thấy sản phẩm."
+            });
+        }
+
+        res.json({
+            success: true,
+            data: product
+        });
+    } catch (error) {
+        console.error("Product detail query failed:", error.message);
+        res.status(500).json({
+            success: false,
+            message: "Không thể đọc chi tiết sản phẩm."
         });
     }
 });
