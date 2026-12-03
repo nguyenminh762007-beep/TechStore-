@@ -138,7 +138,7 @@ router.get("/stats", async (req, res) => {
         const { listOrders: list } = require("../services/adminOrders");
         const all = await list({ page: 1, limit: 1 });
 
-        const { getPool } = require("../config/database");
+        const { getPool } = require("../../database/connection");
         const pool = await getPool();
         const statsResult = await pool.request().query(`
             SELECT

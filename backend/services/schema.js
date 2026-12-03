@@ -1,4 +1,4 @@
-const { getPool } = require("../config/database");
+const { getPool } = require("../../database/connection");
 
 const SCHEMA_SQL = `
 IF OBJECT_ID(N'dbo.Products', N'U') IS NULL

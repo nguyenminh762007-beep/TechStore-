@@ -1,8 +1,8 @@
 require("dotenv").config();
 
 const defaultProducts = require("../data/defaultProducts");
-const { getPool, sql } = require("../config/database");
-const { ensureDatabaseSchema } = require("../services/schema");
+const { getPool, sql } = require("./connection");
+const { ensureDatabaseSchema } = require("../backend/services/schema");
 
 async function seedProducts() {
     let pool;

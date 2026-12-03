@@ -2,10 +2,10 @@
   "name": "techstore-main",
   "version": "1.0.0",
   "description": "Backend API for SQL Server integration",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node server.js",
-    "seed:products": "node scripts/seedProducts.js"
+    "start": "node backend/server.js",
+    "seed:products": "node database/seedProducts.js"
   },
   "repository": {
     "type": "git",

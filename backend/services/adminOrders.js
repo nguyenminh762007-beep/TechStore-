@@ -1,4 +1,4 @@
-const { getPool, sql } = require("../config/database");
+const { getPool, sql } = require("../../database/connection");
 const { ensureDatabaseSchema } = require("./schema");
 
 const VALID_STATUSES = [

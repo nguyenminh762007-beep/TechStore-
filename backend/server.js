@@ -6,7 +6,7 @@ const databaseRoutes = require("./routes/database");
 const productRoutes = require("./routes/products");
 const orderRoutes = require("./routes/orders");
 const adminRoutes = require("./routes/admin");
-const { testDatabaseConnection } = require("./config/database");
+const { testDatabaseConnection } = require("../database/connection");
 const { ensureDatabaseSchema } = require("./services/schema");
 
 const app = express();
@@ -41,7 +41,7 @@ app.use("/api/database", databaseRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
-const publicDir = path.join(__dirname, "public");
+const publicDir = path.join(__dirname, "..", "public");
 app.use(express.static(publicDir));
 app.get(["/", "/index.html"], (req, res) => {
     res.sendFile(path.join(publicDir, "index.html"));

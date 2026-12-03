@@ -1,5 +1,5 @@
 const express = require("express");
-const { testDatabaseConnection } = require("../config/database");
+const { testDatabaseConnection } = require("../../database/connection");
 
 const router = express.Router();
 
